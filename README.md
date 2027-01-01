@@ -25,11 +25,17 @@ DB_PASSWORD=postgres
 ```
 
 ### 2. Run the Application
+With PostgreSQL:
 ```bash
 mvn spring-boot:run
 ```
 
-The server starts on `http://localhost:8080`.
+Or run locally with an in-memory H2 database (no PostgreSQL setup needed):
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=h2
+```
+
+The server starts on `http://localhost:8080` (override with `SERVER_PORT=8081` if `8080` is busy).
 
 ### 3. Run Tests
 Tests use an in-memory H2 database configured in PostgreSQL mode, so no external database is required:
